@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable sealed-bid duel arena</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">⬢</span><div><h1>BOT<em>ARENA</em></h1>
+  <p>sealed-bid delivery duels · deterministic replay · version lab · 6 built-in bots</p></div></div>
+  <div class="rules-chip">30 orders · start capacity <b>24</b> each playing · cost <b>3/unit</b> ·
+  valid bid: cost &lt; bid ≤ ceiling · lowest wins · <b>tie → seat A</b> (fixed) ·
+  sequence played <b>twice, seats swapped</b></div>
+</header>
+<nav id="tabs">
+  <button data-tab="arena" class="on">⚔ Arena — live duel</button>
+  <button data-tab="replay">⟲ Replay</button>
+  <button data-tab="league">🏆 Leaderboard + versions</button>
+  <button data-tab="dev">&lt;/&gt; Developer</button>
+</nav>
+
+<section id="tab-arena" class="tab on">
+  <div class="controls card">
+    <label>Bot X <select id="selX"></select></label>
+    <span class="vs">VS</span>
+    <label>Bot Y <select id="selY"></select></label>
+    <label>Seed <input id="seedInput" value="arena-42" size="12"></label>
+    <button id="runBtn" class="primary">▶ Run duel</button>
+    <button id="playBtn">⏵ Play</button>
+    <button id="backBtn">⏮ Step back</button>
+    <button id="fwdBtn">Step forward ⏭</button>
+    <span id="seedHash" class="seedhash"></span>
+  </div>
+  <div id="arenaStage"></div>
+  <div class="card"><h3>Bid heatmap — margin over cost, all 60 orders (2 playings × 30)</h3>
+    <div id="heatmap"></div>
+    <p class="hint">Cell = one order · colour = winner · brightness = winning margin · ✕ = no valid bid (nobody) · = tie decided by seat A · click a cell to jump there</p></div>
+</section>
+
+<section id="tab-replay" class="tab">
+  <div id="replayStage"></div>
+</section>
+
+<section id="tab-league" class="tab">
+  <div class="grid2">
+    <div class="card"><h3>🏆 Round-robin leaderboard <span class="hint">every pair, both seat orders · 3 pts win / 1 draw</span></h3>
+      <div id="leagueTable"></div></div>
+    <div class="card"><h3>🔬 Version comparison — Taktik v1.0 vs v2.0 <span class="hint">same 3 opponents, same seeds</span></h3>
+      <div id="versionPanel"></div></div>
+  </div>
+</section>
+
+<section id="tab-dev" class="tab">
+  <div class="grid2">
+    <div class="card"><h3>&lt;/&gt; Bot interface — decideBid(visibleState) → bid | null</h3>
+      <pre id="botCode"></pre>
+      <div id="botRoster"></div></div>
+    <div class="card"><h3>⇅ Duel-log export / import (JSON, hash-verified)</h3>
+      <p class="hint">Export the current duel, share it, re-import it anywhere: import recomputes the
+      log hash and rejects tampered files. Same seed + same bots ⇒ identical log, byte for byte.</p>
+      <textarea id="logText" rows="12" spellcheck="false"></textarea>
+      <div class="row"><button id="exportBtn" class="primary">Export current duel ↓</button>
+      <button id="downloadBtn">Download .json</button>
+      <button id="importBtn">Import + verify hash</button></div>
+      <p id="importResult" class="hint"></p></div>
+  </div>
+</section>
+<footer>BotArena runs fully offline from its own files — no network, no sign-in, no real money.
+Engine: <code>src/duel-engine-deterministic-replay.js</code> · Bots: <code>src/bot-interface-sealed-bid.js</code> ·
+Log I/O: <code>src/duel-log-export-import-json.js</code></footer>
+<script type="module" src="./src/arena-ui-live-replay.js"></script>
+</body>
+</html>
